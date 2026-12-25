@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<root>
+	<windowclass name="damagetypes">
+		<frame>utilitybox</frame>
+		<placement>
+			<size width="460" height="640" />
+		</placement>
+		<sizelimits>
+			<minimum width="420" height="560" />
+			<dynamic />
+		</sizelimits>
+		<softclose />
+		<script file="scripts/window_damage_types.lua" />
+		<sheetdata>
+			<windowtitlebar_utilitybox name="title">
+				<resource>damagetypes_title</resource>
+			</windowtitlebar_utilitybox>
+
+			<anchor_content_utilitybox_top />
+			<anchor_content_utilitybox_bottom />
+
+			<label name="note">
+				<anchored to="contentanchor" height="56">
+					<top />
+					<left />
+					<right />
+				</anchored>
+				<multilinespacing>14</multilinespacing>
+				<font>sheettext</font>
+				<static textres="damagetypes_note" />
+			</label>
+
+			<header_content_framed_headersimple name="builtin_header">
+				<anchored mergerule="replace" to="note" position="below" offset="0,8" height="24">
+					<left />
+					<right />
+				</anchored>
+				<static textres="damagetypes_builtin" />
+			</header_content_framed_headersimple>
+
+			<windowlist name="list_builtin">
+				<anchored to="builtin_header" height="230">
+					<top relation="relative" offset="6" />
+					<left />
+					<right offset="-18" />
+				</anchored>
+				<frame name="groupbox" offset="4,4,4,4" />
+				<class>damagetype_builtin</class>
+			</windowlist>
+			<scrollbar>
+				<anchored to="list_builtin" />
+				<target>list_builtin</target>
+			</scrollbar>
+
+			<header_content_framed_headersimple name="custom_header">
+				<anchored mergerule="replace" to="list_builtin" position="below" offset="0,10" height="24">
+					<left />
+					<right />
+				</anchored>
+				<static textres="damagetypes_custom" />
+			</header_content_framed_headersimple>
+			<button_iedit name="list_iedit">
+				<anchored to="custom_header" position="righthigh" offset="-8,2" />
+			</button_iedit>
+			<button_iadd name="list_iadd">
+				<anchored to="list_iedit" position="lefthigh" offset="-4,0" />
+				<target>list</target>
+			</button_iadd>
+
+			<windowlist name="list">
+				<anchored to="custom_header">
+					<top relation="relative" offset="6" />
+					<left />
+					<right offset="-18" />
+					<bottom parent="bottomanchor" offset="0,-4" />
+				</anchored>
+				<frame name="groupbox" offset="4,4,4,4" />
+				<datasource>.list</datasource>
+				<class>damagetype_custom</class>
+				<sortby><control>name</control></sortby>
+				<child merge="resetandadd"></child>
+				<child merge="add"><backcolor>1A40301E</backcolor></child>
+			</windowlist>
+			<scrollbar>
+				<anchored to="list" />
+				<target>list</target>
+			</scrollbar>
+		</sheetdata>
+	</windowclass>
+
+	<windowclass name="damagetype_builtin">
+		<margins control="0,0,0,2" />
+		<sheetdata>
+			<anchor_listitem_left_sm />
+			<anchor_listitem_right_sm />
+			<string_listitem_center name="name">
+				<readonly />
+			</string_listitem_center>
+		</sheetdata>
+	</windowclass>
+
+	<windowclass name="damagetype_custom">
+		<margins control="0,0,0,2" />
+		<sheetdata>
+			<anchor_listitem_left_sm />
+			<anchor_listitem_right_sm />
+			<button_listitem_idelete_left name="idelete">
+				<editmode>list_iedit</editmode>
+			</button_listitem_idelete_left>
+			<string_listitem_center name="name">
+				<empty>type</empty>
+				<script>
+					local bUpdating = false;
+					function onValueChanged()
+						if bUpdating or not OSEDamageTypes then
+							return;
+						end
+						local sRaw = getValue() or "";
+						local sClean = OSEDamageTypes.clean(sRaw);
+						if sClean ~= sRaw then
+							bUpdating = true;
+							setValue(sClean);
+							bUpdating = false;
+						end
+						if sClean ~= "" and OSEDamageTypes.isBuiltin(sClean) then
+							ChatManager.SystemMessage("Already a ruleset damage type: " .. sClean);
+						end
+						OSEDamageTypes.apply();
+					end
+				</script>
+			</string_listitem_center>
+		</sheetdata>
+	</windowclass>
+</root>

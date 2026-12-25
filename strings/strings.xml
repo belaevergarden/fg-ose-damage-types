@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<root>
+	<string name="sidebar_tooltip_damagetypes">Damage Types</string>
+	<string name="damagetypes_title">Damage Types</string>
+	<string name="damagetypes_builtin">Ruleset</string>
+	<string name="damagetypes_custom">Campaign</string>
+	<string name="damagetypes_note">Campaign types join the ruleset list. Use them in an attack description (1d8 plasma damage) and in Dmg Res, Dmg Vuln and Dmg Immune.</string>
+</root>

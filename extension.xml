@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<root version="3.0" release="1">
+	<properties>
+		<name>OSE Damage Types</name>
+		<version>1.0</version>
+		<author>belaevergarden</author>
+		<description>Lists Old School Essentials damage types and adds campaign types for attacks, resistances, vulnerabilities and immunities.</description>
+		<ruleset>
+			<name>Old School Essentials</name>
+		</ruleset>
+	</properties>
+	<base>
+		<script name="OSEDamageTypes" file="scripts/manager_damage_types.lua" />
+		<includefile source="strings/strings.xml" />
+		<includefile source="desktop/desktop_damage_types.xml" />
+	</base>
+</root>
